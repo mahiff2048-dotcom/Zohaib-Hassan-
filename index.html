@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Zohaib Video Downloader</title>
+  <meta name="description" content="Preview YouTube videos and find official download options for videos you own or are authorized to download.">
+  <style>
+    :root{--gold:#d8b45a;--bg:#080808;--panel:#121212;--muted:#a8a8a8}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% 0,#242016 0,#090909 45%);color:#f6f2e8;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+    header{padding:24px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a261d}
+    .logo{font-weight:800;letter-spacing:1px}.logo span{color:var(--gold)}
+    .tag{font-size:12px;color:var(--gold);border:1px solid #6e592b;padding:8px 12px;border-radius:30px}
+    main{width:min(920px,90%);margin:70px auto 50px;text-align:center}
+    .eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
+    h1{font-size:clamp(34px,7vw,62px);margin:16px 0 12px;line-height:1.05}
+    h1 span{color:var(--gold)} .intro{color:var(--muted);line-height:1.7;max-width:650px;margin:0 auto 32px}
+    .panel{background:linear-gradient(145deg,#171717,#101010);border:1px solid #393124;border-radius:20px;padding:24px;box-shadow:0 20px 70px #0009;text-align:left}
+    label{display:block;font-size:13px;color:#ddd;margin-bottom:10px}
+    .inputrow{display:flex;gap:10px}
+    input{flex:1;min-width:0;background:#080808;border:1px solid #494236;border-radius:12px;padding:16px;color:white;font-size:15px;outline:none}
+    input:focus{border-color:var(--gold)}
+    button{border:0;border-radius:12px;padding:0 22px;background:var(--gold);color:#17130a;font-weight:800;cursor:pointer}
+    button:hover{filter:brightness(1.08)}
+    .hint{font-size:12px;color:#999;margin-top:10px}
+    .preview{display:none;margin-top:22px}
+    .preview iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+    .notice{display:none;margin-top:18px;padding:16px;border-radius:12px;background:#211d13;border:1px solid #5e4b25;color:#e9dfc6;line-height:1.6;font-size:14px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .actions a{display:inline-block;text-decoration:none;color:var(--gold);border:1px solid #6e592b;border-radius:10px;padding:12px 15px;font-size:13px;font-weight:bold}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;text-align:left}
+    .step{background:#111;border:1px solid #29251d;border-radius:14px;padding:18px}
+    .num{color:var(--gold);font-weight:800;font-size:12px}.step h3{font-size:15px;margin:10px 0 7px}.step p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+    footer{text-align:center;color:#777;font-size:12px;padding:25px;border-top:1px solid #242019}
+    @media(max-width:620px){header{padding:18px 5%}main{margin:48px auto 36px}.panel{padding:17px}.inputrow{flex-direction:column}button{padding:15px}.steps{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header><div class="logo">ZOHAIB <span>MD</span></div><div class="tag">VIDEO TOOL</div></header>
+<main>
+  <div class="eyebrow">SIMPLE • CLEAN • MOBILE FRIENDLY</div>
+  <h1>Video <span>Preview</span></h1>
+  <p class="intro">Paste a YouTube link to preview the video and find the official download options available to you.</p>
+  <section class="panel">
+    <label for="videoUrl">YouTube video URL</label>
+    <div class="inputrow">
+      <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+      <button id="previewBtn" type="button">Preview Video</button>
+    </div>
+    <div class="hint">Works with standard YouTube video links and youtu.be links.</div>
+    <div class="preview" id="preview">
+      <iframe id="player" title="YouTube video preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <div class="notice" id="notice">
+        <strong>Download options</strong><br>
+        This page does not bypass YouTube restrictions or download videos from other creators. If this is your own video, open YouTube Studio and use the official download option. For other videos, use YouTube's official offline-download feature where it is available.
+        <div class="actions">
+          <a href="https://studio.youtube.com/" target="_blank" rel="noopener">OPEN YOUTUBE STUDIO ↗</a>
+          <a href="https://support.google.com/youtube/answer/11977233" target="_blank" rel="noopener">OFFICIAL OFFLINE DOWNLOAD INFO ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="steps">
+    <div class="step"><div class="num">01 / PASTE</div><h3>Add a video link</h3><p>Paste a YouTube URL into the box above.</p></div>
+    <div class="step"><div class="num">02 / PREVIEW</div><h3>Watch the preview</h3><p>The video opens in the official YouTube player.</p></div>
+    <div class="step"><div class="num">03 / DOWNLOAD</div><h3>Use official options</h3><p>Download your own uploads through Studio or use YouTube's supported offline feature.</p></div>
+  </section>
+</main>
+<footer>© 2026 Zohaib MD • Use content only when you have permission.</footer>
+<script>
+  const input = document.getElementById('videoUrl');
+  const preview = document.getElementById('preview');
+  const player = document.getElementById('player');
+  const notice = document.getElementById('notice');
+  function getVideoId(raw){
+    try {
+      const u = new URL(raw.trim());
+      if (u.hostname === 'youtu.be') return u.pathname.split('/').filter(Boolean)[0] || null;
+      if (u.hostname.endsWith('youtube.com')) {
+        if (u.pathname === '/watch') return u.searchParams.get('v');
+        const parts = u.pathname.split('/').filter(Boolean);
+        if (['embed','shorts','live'].includes(parts[0])) return parts[1] || null;
+      }
+    } catch(e) {}
+    return null;
+  }
+  document.getElementById('previewBtn').addEventListener('click', () => {
+    const id = getVideoId(input.value);
+    if (!id || !/^[A-Za-z0-9_-]{6,}$/.test(id)) {
+      alert('Please enter a valid YouTube video link.');
+      return;
+    }
+    player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id);
+    preview.style.display = 'block';
+    notice.style.display = 'block';
+    preview.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  input.addEventListener('keydown', e => { if(e.key === 'Enter') document.getElementById('previewBtn').click(); });
+</script>
+</body>
+</html>
